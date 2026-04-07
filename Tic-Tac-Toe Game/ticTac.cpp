@@ -7,6 +7,12 @@ using namespace std;
 string colorX = "\033[31mX\033[0m";  // Red X
 string colorO = "\033[34mO\033[0m";  // Blue O
 
+void resetBoard(vector<vector<char>> &board) {
+    for(int i = 0; i < 3; i++)
+        for(int j = 0; j < 3; j++)
+            board[i][j] = ' ';
+}
+
 void printBoard(vector<vector<char>> &board)
 {
     for(int i = 0; i<3; i++)
@@ -79,9 +85,9 @@ void playerMove(vector<vector<char>> &board, char player)
     }
 }
 
-int main()
+void playGame(vector<vector<char>> &board)
 {
-    vector<vector<char>> board(3, vector<char>(3, ' '));    
+    //vector<vector<char>> board(3, vector<char>(3, ' '));    
     char current = 'X';
     while(true)
     {
@@ -101,6 +107,24 @@ int main()
             break;
         }
         current = (current == 'X') ? 'O' : 'X';
+    }
+}
+
+int main()
+{
+    vector<vector<char>> board(3, vector<char>(3, ' '));
+    char choice;
+
+    do 
+    {
+        resetBoard(board);
+        playGame(board);
+        cout<<"play again(y/n): ";
+        cin>>choice;
+    } 
+    while(choice == 'y' || choice == 'Y');
+    {
+        cout<<"thank you for playing! \n";
     }
     return 0;
 }
